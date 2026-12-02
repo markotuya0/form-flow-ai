@@ -1,4 +1,4 @@
-# FormFlow AI
+# FormFlow — conversational form demo
 
 Turn long, boring forms into a quick conversation. FormFlow AI guides each person step by step and collects clean, validated answers — no more half-finished paperwork.
 
@@ -17,9 +17,11 @@ npm run dev
 # open http://localhost:3000
 ```
 
-## Demo mode vs live AI
+## Current provider support
 
-Out of the box it runs in **demo mode**: the built-in guide knows every form's questions, so everything works with no key and no cost. To plug in a real model:
+The implemented API runs a scripted guide in **demo mode**: the built-in flow knows every form's questions, so the form experience works with no key and no cost. The provider selector recognizes `gemini` and `openai`, but those adapters are **not connected yet**. Selecting either currently returns a not-connected message instead of calling a model. The repository name predates this clarification; this version is a frontend and workflow demo, not evidence of a deployed LLM integration.
+
+To configure the existing demo locally:
 
 ```bash
 cp .env.example .env.local
@@ -27,16 +29,11 @@ cp .env.example .env.local
 
 | Flag | What it does | Default |
 | ---- | ------------ | ------- |
-| `LLM_PROVIDER` | `mock` = built-in demo guide, $0 · `gemini` = Google AI · `openai` = OpenAI | `mock` |
-| `GEMINI_API_KEY` | Needed only when `LLM_PROVIDER=gemini` | — |
-| `OPENAI_API_KEY` | Needed only when `LLM_PROVIDER=openai` | — |
+| `LLM_PROVIDER` | `mock` = working scripted guide; `gemini`/`openai` = placeholder response | `mock` |
+| `GEMINI_API_KEY` | Reserved for a future Gemini adapter; not used by the current route | — |
+| `OPENAI_API_KEY` | Reserved for a future OpenAI adapter; not used by the current route | — |
 
-Going live:
-1. Set `LLM_PROVIDER=gemini` (or `openai`) in `.env.local`
-2. Add the matching API key
-3. Restart `npm run dev` — the chat keeps the exact same questions, validation, and streaming
-
-No key? Leave everything as is — demo mode is the full experience.
+Leave `LLM_PROVIDER=mock` to use the implemented workflow. A real provider integration would require additional API route code, validation and tests before it could be described as live AI.
 
 ## Tech
-Next.js (App Router) + TypeScript + Tailwind CSS. Real-time answers with streaming, animated with Framer Motion, end-to-end tested with Playwright (`npm run test:e2e`).
+Next.js (App Router) + TypeScript + Tailwind CSS. The scripted guide streams responses, uses Framer Motion for animation and has Playwright end-to-end tests (`npm run test:e2e`).
